@@ -1,4 +1,6 @@
+import SwitchIconLabelDemo from "@/components/shadcn-studio/switch/switch-10";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/contexts/ThemeProvider";
 import { AddDhikrPopUp } from "@/features/dhikr/components/AddDhikrPopUp";
 import { DeleteDhikrDialog } from "@/features/dhikr/components/DeleteDhikrDialog";
@@ -23,7 +25,8 @@ export function Home() {
           Add dhikr
         </Button>
       </div>
-      <Button onClick={() => toggle()}>Theme changer</Button>
+      <button onClick={() => toggle()}></button>
+      <SwitchIconLabelDemo />
       <DhikrContent />
     </div>
   );
