@@ -1,0 +1,98 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Amina Yusuf",
+      "username": "amina",
+      "email": "amina@example.com",
+      "avatar": null,
+      "settings": { "theme": "dark", "haptics": true, "sound": false, "dailyGoal": 300 },
+      "createdAt": "2026-10-01T06:00:00.000Z",
+      "editedAt": "2026-10-01T06:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Omar Hassan",
+      "username": "omar",
+      "email": "omar@example.com",
+      "avatar": null,
+      "settings": { "theme": "light", "haptics": false, "sound": true, "dailyGoal": 100 },
+      "createdAt": "2026-10-05T08:30:00.000Z",
+      "editedAt": "2026-10-05T08:30:00.000Z"
+    }
+  ],
+  "dhikrs": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "SubhanAllah",
+      "target": 33,
+      "value": 12,
+      "priority": 120,
+      "pinned": true,
+      "createdAt": "2026-10-01T06:10:00.000Z",
+      "editedAt": "2026-10-01T06:10:00.000Z",
+      "lastCountedAt": "2026-11-01T18:20:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "title": "Alhamdulillah",
+      "target": 33,
+      "value": 33,
+      "priority": 90,
+      "pinned": false,
+      "createdAt": "2026-10-01T06:11:00.000Z",
+      "editedAt": "2026-10-01T06:11:00.000Z",
+      "lastCountedAt": "2026-11-01T18:25:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "title": "Allahu Akbar",
+      "target": 34,
+      "value": 0,
+      "priority": 60,
+      "pinned": false,
+      "createdAt": "2026-10-01T06:12:00.000Z",
+      "editedAt": "2026-10-01T06:12:00.000Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "title": "Astaghfirullah",
+      "target": 100,
+      "value": 47,
+      "priority": 200,
+      "pinned": false,
+      "createdAt": "2026-10-02T05:45:00.000Z",
+      "editedAt": "2026-10-10T07:00:00.000Z",
+      "lastCountedAt": "2026-11-02T05:50:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "title": "La ilaha illallah",
+      "target": 100,
+      "value": 58,
+      "priority": 310,
+      "pinned": true,
+      "createdAt": "2026-10-05T08:40:00.000Z",
+      "editedAt": "2026-10-05T08:40:00.000Z",
+      "lastCountedAt": "2026-11-02T06:10:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 2,
+      "title": "Salawat",
+      "target": 100,
+      "value": 0,
+      "priority": 15,
+      "pinned": false,
+      "createdAt": "2026-10-06T09:00:00.000Z",
+      "editedAt": "2026-10-06T09:00:00.000Z",
+      "lastCountedAt": null
+    }
+  ]
+}
