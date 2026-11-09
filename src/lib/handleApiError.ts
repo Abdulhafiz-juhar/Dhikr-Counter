@@ -2,6 +2,10 @@ import axios from "axios";
 
 export function handleApiError(error: unknown): string {
   if (!axios.isAxiosError(error)) {
+    if (error instanceof Error && error.message) {
+      console.log(error.message);
+    }
+
     return "An unexpected error occurred.";
   }
 

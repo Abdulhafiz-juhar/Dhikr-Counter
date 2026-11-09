@@ -12,15 +12,33 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { createDhikrSchema, createDhikrType } from "../api/dhikrApi";
 
 import type { ReactNode } from "react";
 
 export function AddDhikrPopUp(): ReactNode {
+  const { control, handleSubmit } = useForm<createDhikrType>({
+    resolver: zodResolver(createDhikrSchema),
+  });
+
   return (
     <Dialog>
       <form>
         <DialogTrigger
-          render={<Button variant="outline">Add a dhikr</Button>}
+          render={
+            <Button
+              size={"lg"}
+              variant="default"
+              className={"p-6 w-max"}
+              onClick={() => {
+                console.log("add clicked");
+              }}
+            >
+              Add a dhikr
+            </Button>
+          }
         />
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
@@ -30,10 +48,23 @@ export function AddDhikrPopUp(): ReactNode {
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
-            <Field>
-              <Label htmlFor="name-1">Name</Label>
-              <Input id="name-1" name="name" placeholder="e.g. SubhanAllah" />
-            </Field>
+            <Controller
+              name="title"
+              control={control}
+              render={(field, fieldState) => {
+                return (
+                  <Field>
+                    <Label htmlFor="title">Name</Label>
+                    <Input
+                      id={field}
+                      name="name"
+                      placeholder="e.g. SubhanAllah"
+                    />
+                  </Field>
+                );
+              }}
+            />
+
             <Field>
               <Label htmlFor="target-1">Target</Label>
               <Input id="target-1" name="target" placeholder="33" />

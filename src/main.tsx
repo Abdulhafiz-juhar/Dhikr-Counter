@@ -4,14 +4,17 @@ import "./index.css";
 import App from "./App.tsx";
 import { BrowserRouter } from "react-router";
 import { ThemeProvider } from "./contexts/ThemeProvider.tsx";
+import { QueryClientContext } from "./contexts/QueryClientProvider.tsx";
 
 function Root() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ThemeProvider>
+    <QueryClientContext>
+      <ThemeProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ThemeProvider>
+    </QueryClientContext>
   );
 }
 

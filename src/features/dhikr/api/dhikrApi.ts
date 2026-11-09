@@ -20,7 +20,7 @@ export const createUserResponseSchema = z.object({
 
 export type CreateUserResponseType = z.infer<typeof createUserResponseSchema>;
 
-const createDhikrSchema = z.object({
+export const createDhikrSchema = z.object({
   title: z.string(),
   target: z.number(),
 });
@@ -48,13 +48,13 @@ export type getUserDhikrsResponseType = z.infer<
   typeof getUserDhikrsResponseSchema
 >;
 
-async function createDhikr(
+export async function createUserDhikr(
   payload: createDhikrType,
 ): Promise<createDhikrResponseType> {
   try {
-    const raw = await api.post("/users/1/dhikrs", payload);
+    const { data } = await api.post("/users/1/dhikrs", payload);
 
-    const parsed = createDhikrResponseSchema.parse(raw);
+    const parsed = createDhikrResponseSchema.parse(data);
 
     return parsed;
   } catch (error) {
@@ -62,13 +62,13 @@ async function createDhikr(
   }
 }
 
-async function getUserDhikrs(
-  payload: getUserDhikrsType,
-): Promise<getUserDhikrsResponseType> {
+export async function getUserDhikrs({
+  id,
+}: getUserDhikrsType): Promise<getUserDhikrsResponseType> {
   try {
-    const raw = await api.get("/users/1/dhikrs");
-
-    const parsed = getUserDhikrsResponseSchema.parse(raw);
+    const { data } = await api.get(`/users/${id}/dhikrs`);
+    console.log(data);
+    const parsed = getUserDhikrsResponseSchema.parse(data);
     return parsed;
   } catch (error) {
     throw new Error(handleApiError(error));

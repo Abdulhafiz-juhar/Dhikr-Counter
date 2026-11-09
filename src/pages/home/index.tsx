@@ -21,9 +21,7 @@ export function Home() {
           <h1 className="text-primary font-bold text-3xl">Dhikr Counter</h1>
           <h3 className="text-muted-foreground">Friday, 16 October</h3>
         </header>
-        <Button size={"lg"} variant="default" className={"p-6 w-max"}>
-          Add dhikr
-        </Button>
+        <AddDhikrPopUp />
       </div>
       <button onClick={() => toggle()}></button>
       <SwitchIconLabelDemo />
