@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createDhikrSchema, createDhikrType } from "../api/dhikrApi";
+import { createDhikrSchema, type createDhikrType } from "../api/dhikrApi";
 
 import type { ReactNode } from "react";
 
@@ -51,14 +51,14 @@ export function AddDhikrPopUp(): ReactNode {
             <Controller
               name="title"
               control={control}
-              render={(field, fieldState) => {
+              render={({ field, fieldState }) => {
                 return (
                   <Field>
                     <Label htmlFor="title">Name</Label>
                     <Input
-                      id={field}
-                      name="name"
+                      id={field.name}
                       placeholder="e.g. SubhanAllah"
+                      {...field}
                     />
                   </Field>
                 );
