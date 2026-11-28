@@ -6,7 +6,12 @@
       "username": "amina",
       "email": "amina@example.com",
       "avatar": null,
-      "settings": { "theme": "dark", "haptics": true, "sound": false, "dailyGoal": 300 },
+      "settings": {
+        "theme": "dark",
+        "haptics": true,
+        "sound": false,
+        "dailyGoal": 300
+      },
       "createdAt": "2026-10-01T06:00:00.000Z",
       "editedAt": "2026-10-01T06:00:00.000Z"
     },
@@ -16,7 +21,12 @@
       "username": "omar",
       "email": "omar@example.com",
       "avatar": null,
-      "settings": { "theme": "light", "haptics": false, "sound": true, "dailyGoal": 100 },
+      "settings": {
+        "theme": "light",
+        "haptics": false,
+        "sound": true,
+        "dailyGoal": 100
+      },
       "createdAt": "2026-10-05T08:30:00.000Z",
       "editedAt": "2026-10-05T08:30:00.000Z"
     }
@@ -92,6 +102,114 @@
       "pinned": false,
       "createdAt": "2026-10-06T09:00:00.000Z",
       "editedAt": "2026-10-06T09:00:00.000Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "title": "xyz",
+      "target": 88,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T19:34:28.707Z",
+      "editedAt": "2026-11-28T19:34:28.707Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 8,
+      "userId": 1,
+      "title": "xyz",
+      "target": 88,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T19:34:59.596Z",
+      "editedAt": "2026-11-28T19:34:59.596Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 9,
+      "userId": 1,
+      "title": "xyz",
+      "target": 88,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T19:37:38.653Z",
+      "editedAt": "2026-11-28T19:37:38.653Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 10,
+      "userId": 1,
+      "title": "xyzl",
+      "target": 88,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T19:53:28.026Z",
+      "editedAt": "2026-11-28T19:53:28.026Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 11,
+      "userId": 1,
+      "title": "fds",
+      "target": 1,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T19:58:39.740Z",
+      "editedAt": "2026-11-28T19:58:39.740Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 12,
+      "userId": 1,
+      "title": "fdss",
+      "target": 1,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T20:01:18.017Z",
+      "editedAt": "2026-11-28T20:01:18.017Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 13,
+      "userId": 1,
+      "title": "fdf",
+      "target": 1,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T20:11:21.005Z",
+      "editedAt": "2026-11-28T20:11:21.005Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 14,
+      "userId": 1,
+      "title": "jkjk",
+      "target": 1,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T20:22:03.681Z",
+      "editedAt": "2026-11-28T20:22:03.681Z",
+      "lastCountedAt": null
+    },
+    {
+      "id": 15,
+      "userId": 1,
+      "title": "jkjkl",
+      "target": 2,
+      "value": 0,
+      "priority": 0,
+      "pinned": false,
+      "createdAt": "2026-11-28T20:22:33.108Z",
+      "editedAt": "2026-11-28T20:22:33.108Z",
       "lastCountedAt": null
     }
   ]

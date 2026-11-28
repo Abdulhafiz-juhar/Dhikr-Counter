@@ -21,12 +21,27 @@ export function useDhikr() {
 
   const {} = useMutation({});
 
-  const {} = useMutation({
+  const {
+    mutateAsync: createDhikr,
+    isError: isMutationError,
+    isPaused: isMutationPending,
+  } = useMutation({
     mutationFn: createUserDhikr,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["dhikrs", userId] });
     },
+    onError: (error) => {
+      console.log(error.message, "with a toast"); // todo: add the toast later
+    },
   });
 
-  return { dhikrs, isLoading, isError, error };
+  return {
+    dhikrs,
+    isLoading,
+    isError,
+    error,
+    createDhikr,
+    isMutationError,
+    isMutationPending,
+  };
 }

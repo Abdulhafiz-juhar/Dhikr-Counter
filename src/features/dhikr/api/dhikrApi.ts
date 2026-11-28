@@ -21,8 +21,8 @@ export const createUserResponseSchema = z.object({
 export type CreateUserResponseType = z.infer<typeof createUserResponseSchema>;
 
 export const createDhikrSchema = z.object({
-  title: z.string(),
-  target: z.number(),
+  title: z.string().min(1, "Dhikr name is required"),
+  target: z.number({ message: "Enter a number" }).min(1, "Must be at least 1"),
 });
 
 const createDhikrResponseSchema = createDhikrSchema.extend({
@@ -53,9 +53,12 @@ export async function createUserDhikr(
 ): Promise<createDhikrResponseType> {
   try {
     const { data } = await api.post("/users/1/dhikrs", payload);
+    console.log(
+      createDhikrResponseSchema.shape.userId.safeParse("1"),
+      "failure",
+    );
 
     const parsed = createDhikrResponseSchema.parse(data);
-
     return parsed;
   } catch (error) {
     throw new Error(handleApiError(error));
@@ -71,6 +74,6 @@ export async function getUserDhikrs({
     const parsed = getUserDhikrsResponseSchema.parse(data);
     return parsed;
   } catch (error) {
-    throw new Error(handleApiError(error));
+    throw new Error(handleApiError("error"));
   }
 }

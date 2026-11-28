@@ -24,6 +24,20 @@ const strip = (obj, keys) => {
 
 const isNonNegNumber = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
 
+// Dhikr titles are unique per user, ignoring casing and incidental whitespace.
+const hasDhikrTitle = (userId, title, excludeDhikrId) => {
+  const normalizedTitle = title.trim().toLowerCase();
+  return db
+    .get("dhikrs")
+    .some(
+      (dhikr) =>
+        Number(dhikr.userId) === userId &&
+        dhikr.id !== excludeDhikrId &&
+        dhikr.title.trim().toLowerCase() === normalizedTitle,
+    )
+    .value();
+};
+
 // Returns an error message, or null if valid. `partial` = PATCH (only validate fields present)
 function validateDhikr(body, partial) {
   if (!partial || "title" in body) {
@@ -114,6 +128,9 @@ server.post("/users/:userId/dhikrs", (req, res, next) => {
   const body = req.body || {};
   const error = validateDhikr(body, false);
   if (error) return bad(res, error);
+  if (hasDhikrTitle(userId, body.title)) {
+    return res.status(409).json({ error: "A dhikr with this title already exists" });
+  }
 
   const ts = now();
   req.body = {
@@ -126,21 +143,29 @@ server.post("/users/:userId/dhikrs", (req, res, next) => {
     editedAt: ts,
     lastCountedAt: null,
   };
-  next(); // json-server's nested route attaches userId and saves
+  const nextId = db.get("dhikrs").map("id").max().value() + 1;
+  const created = { id: nextId, userId, ...req.body };
+
+  db.get("dhikrs").push(created).write();
+  return res.status(201).json(created);
 });
 
 // POST /dhikrs   (flat create, userId required in body)
 server.post("/dhikrs", (req, res, next) => {
   const body = req.body || {};
-  if (!db.get("users").find({ id: Number(body.userId) }).value()) {
+  const userId = Number(body.userId);
+  if (!db.get("users").find({ id: userId }).value()) {
     return bad(res, "userId is required and must belong to an existing user");
   }
   const error = validateDhikr(body, false);
   if (error) return bad(res, error);
+  if (hasDhikrTitle(userId, body.title)) {
+    return res.status(409).json({ error: "A dhikr with this title already exists" });
+  }
 
   const ts = now();
   req.body = {
-    userId: Number(body.userId),
+    userId,
     title: body.title.trim(),
     target: body.target,
     value: "value" in body ? body.value : 0,
@@ -167,6 +192,10 @@ server.use("/dhikrs/:id", (req, res, next) => {
   const candidate = partial ? body : { ...existing, ...body };
   const error = validateDhikr(candidate, partial);
   if (error) return bad(res, error);
+
+  if ("title" in body && hasDhikrTitle(Number(existing.userId), body.title, existing.id)) {
+    return res.status(409).json({ error: "A dhikr with this title already exists" });
+  }
 
   if ("title" in body) body.title = body.title.trim();
 
